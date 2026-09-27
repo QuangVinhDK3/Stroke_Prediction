@@ -6,8 +6,9 @@ __pycache__/
 # Data files (Cấm đẩy dữ liệu lên git)
 data/raw/*
 data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
+
+# Reports (Cấm đẩy báo cáo lên git)
+reports/*
 
 # Models (Cấm đẩy model nặng lên git)
 models/*

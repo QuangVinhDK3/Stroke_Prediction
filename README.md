@@ -23,7 +23,7 @@
 1. **Cài đặt thư viện**
    Mở terminal và chạy lệnh sau để cài đặt các thư viện cần thiết:
    ```bash
-   pip install -r requirements.txt
+   python -m pip install -r requirements.txt
    ```
 
 2. **Chạy ứng dụng minh họa**
