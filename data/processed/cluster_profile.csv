@@ -1,0 +1,4 @@
+Cluster,age,hypertension,heart_disease,avg_glucose_level,bmi
+0,60.27,0.18,0.1,112.84,30.13
+1,46.48,0.1,0.05,106.93,30.18
+2,7.16,0.0,0.0,94.41,20.21
