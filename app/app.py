@@ -23,7 +23,7 @@ st.set_page_config(
 @st.cache_resource
 def load_artifacts():
     classifier = joblib.load(MODEL_DIR / "best_stroke_model.joblib")
-    clustering = joblib.load(MODEL_DIR / "kmeans_clustering_web.joblib")
+    clustering = joblib.load(MODEL_DIR / "kmeans_clustering.joblib")
     return classifier, clustering
 
 try:
@@ -104,6 +104,30 @@ with st.sidebar:
         ["Tổng quan", "Dự đoán nguy cơ", "Phân tích gom cụm", "Đánh giá mô hình"],
     )
     st.divider()
+
+    # Điều chỉnh ngưỡng phân loại linh hoạt cho bài toán y tế
+    if page == "Dự đoán nguy cơ":
+        st.subheader("⚙️ Cấu hình ngưỡng cảnh báo")
+        current_threshold_pct = st.slider(
+            "Ngưỡng phân loại (Threshold)",
+            min_value=20,
+            max_value=80,
+            value=int(round(float(THRESHOLD) * 100)),
+            step=5,
+            format="%d%%",
+            help="Hạ ngưỡng (ví dụ 35%) để tăng độ nhạy (Recall) trong khám sàng lọc; nâng ngưỡng (ví dụ 65%) để giảm báo động giả.",
+        )
+        current_threshold = current_threshold_pct / 100.0
+        if current_threshold < 0.45:
+            st.caption("🟢 Chế độ: **Sàng lọc sớm** (Ưu tiên phát hiện tối đa ca bệnh)")
+        elif current_threshold <= 0.55:
+            st.caption("🟡 Chế độ: **Tiêu chuẩn cân bằng** (Mặc định)")
+        else:
+            st.caption("🔴 Chế độ: **Khắt khe** (Chỉ cảnh báo khi nguy cơ rất cao)")
+        st.divider()
+    else:
+        current_threshold = THRESHOLD
+
     st.caption("Đề tài: Phân tích và Dự đoán Bệnh Đột Quỵ")
     st.caption("Mô hình phân lớp: Logistic Regression")
     st.caption("Thuật toán gom cụm: K-Means (K = 3)")
@@ -259,13 +283,13 @@ elif page == "Dự đoán nguy cơ":
         }
         x_input = make_feature_row(values)
         probability = float(MODEL.predict_proba(x_input)[0, 1])
-        prediction = int(probability >= THRESHOLD)
+        prediction = int(probability >= current_threshold)
 
         st.divider()
         st.subheader("Kết quả mô hình")
         a, b = st.columns(2)
         a.metric("Xác suất mô hình ước tính", f"{probability:.1%}")
-        b.metric("Ngưỡng phân loại đang dùng", f"{THRESHOLD:.0%}")
+        b.metric("Ngưỡng phân loại đang dùng", f"{current_threshold:.0%}")
 
         if prediction == 1:
             st.error("Mô hình đưa ra cảnh báo: nhóm ĐỘT QUỴ (nhãn dự đoán = 1).")
@@ -284,12 +308,21 @@ elif page == "Dự đoán nguy cơ":
             cluster_row = make_clustering_row(values)
             scaled_cluster = clustering_artifact["scaler"].transform(cluster_row)
             cluster_id = int(clustering_artifact["model"].predict(scaled_cluster)[0])
-            st.subheader("Kết quả gom cụm K-Means")
-            st.info(f"Bệnh nhân được xếp vào **Cụm {cluster_id}** trong mô hình K-Means (K = 3).")
+            st.subheader("Kết quả phân tầng rủi ro (K-Means Clustering)")
+
+            if cluster_id == 0:
+                st.error("🔴 **Cụm 0: Nhóm Nguy cơ Cao (Cao tuổi & Bệnh nền)**")
+            elif cluster_id == 1:
+                st.warning("🟡 **Cụm 1: Nhóm Nguy cơ Trung bình (Trưởng thành / Lao động)**")
+            elif cluster_id == 2:
+                st.success("🟢 **Cụm 2: Nhóm Nguy cơ Rất Thấp (Trẻ em / Thiếu niên)**")
+            else:
+                st.info(f"Bệnh nhân được xếp vào **Cụm {cluster_id}** trong mô hình K-Means (K = 3).")
+
             cluster_descriptions = {
-                0: "Cụm có độ tuổi trung bình cao hơn (khoảng 60,3 tuổi), tỷ lệ cao huyết áp và bệnh tim trong dữ liệu cũng cao hơn hai cụm còn lại.",
-                1: "Cụm đông nhất, độ tuổi trung bình khoảng 46,5 tuổi; các đặc trưng sức khỏe có mức trung bình thấp hơn Cụm 0.",
-                2: "Cụm có độ tuổi trung bình thấp (khoảng 7,2 tuổi), chủ yếu là nhóm trẻ em trong dữ liệu.",
+                0: "Đặc điểm nhóm: Độ tuổi trung bình cao (~60,3 tuổi), tỷ lệ mắc bệnh tim mạch (10%) và cao huyết áp (18%) cao vượt trội. Tỷ lệ đột quỵ toàn cụm lên tới 8,03% (cao nhất trong dữ liệu).",
+                1: "Đặc điểm nhóm: Cụm đông nhất (chiếm ~70% dữ liệu), độ tuổi trung bình khoảng 46,5 tuổi (lực lượng lao động chính). Tỷ lệ đột quỵ ở mức 5,06% (tiệm cận mức trung bình toàn dân số).",
+                2: "Đặc điểm nhóm: Nhóm trẻ em và thanh thiếu niên (tuổi trung bình ~7,2 tuổi), 0% tiền sử bệnh lý nền. Tỷ lệ đột quỵ gần như bằng 0 (chỉ 0,28%).",
             }
             st.write(cluster_descriptions.get(cluster_id, "Cụm được xác định bởi mô hình K-Means."))
         except Exception as exc:
