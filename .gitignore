@@ -1,0 +1,34 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Data files (Cấm đẩy dữ liệu lên git)
+data/raw/*
+data/processed/*
+
+# Reports (Cấm đẩy báo cáo lên git)
+reports/*
+
+# Models (Cấm đẩy model nặng lên git)
+models/*
+!models/.gitkeep
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints
+
+# Environments
+.env
+.venv
+env/
+venv/
+ENV/
+
+# Editor configs
+.vscode/
+.idea/
+*.sw?
+.DS_Store
+# Web app model artifacts required to run the Streamlit application
+!models/best_stroke_model.joblib
+!models/kmeans_clustering_web.joblib

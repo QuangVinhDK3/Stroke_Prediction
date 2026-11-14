@@ -1,0 +1,10 @@
+pandas # Thư viện dùng để đọc, thao tác và xử lý dữ liệu dạng bảng (DataFrame)
+numpy # Thư viện hỗ trợ tính toán toán học và xử lý mảng/ma trận tốc độ cao
+matplotlib # Thư viện cơ bản dùng để vẽ các loại biểu đồ (đồ thị, phân bố...)
+seaborn # Thư viện vẽ biểu đồ nâng cao, đẹp và dễ dùng hơn (dựa trên matplotlib)
+scikit-learn # Thư viện Machine Learning cốt lõi (chứa thuật toán phân lớp, gom cụm, tiền xử lý)
+streamlit # Thư viện giúp tạo giao diện Web App cực nhanh từ code Python (Thành viên 4 dùng)
+joblib # Thư viện dùng để lưu và tải mô hình Machine Learning sau khi train (.pkl, .joblib)
+jupyter # Môi trường chạy các file notebook (.ipynb) dùng cho EDA và EDA
+xgboost # Thuật toán Machine Learning cực mạnh, độ chính xác cao cho bài toán phân lớp
+imbalanced-learn # Thư viện chuyên xử lý mất cân bằng dữ liệu (chứa thuật toán SMOTE cho Thành viên 2)
