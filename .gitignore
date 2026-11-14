@@ -29,3 +29,6 @@ ENV/
 .idea/
 *.sw?
 .DS_Store
+# Web app model artifacts required to run the Streamlit application
+!models/best_stroke_model.joblib
+!models/kmeans_clustering_web.joblib
