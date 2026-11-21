@@ -348,9 +348,9 @@ elif page == "Phân tích gom cụm":
         "Cụm": ["Cụm 0", "Cụm 1", "Cụm 2"],
         "Số bệnh nhân": [822, 3576, 711],
         "Tỷ lệ": ["16,09%", "69,99%", "13,92%"],
-        "Tuổi trung bình": [60.27, 46.49, 7.16],
+        "Tuổi trung bình": [60.27, 46.48, 7.16],
         "Glucose TB": [112.84, 106.93, 94.41],
-        "BMI TB": [30.13, 30.19, 20.21],
+        "BMI TB": [30.13, 30.18, 20.21],
         "Tỷ lệ đột quỵ": ["8,0%", "5,1%", "0,3%"],
     })
     st.dataframe(profile, use_container_width=True, hide_index=True)
