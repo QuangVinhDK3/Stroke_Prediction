@@ -60,6 +60,6 @@ Do file dữ liệu thô không được lưu trên GitHub (`.gitignore`), bạn
    - `notebooks/05_Clustering.ipynb` *(huấn luyện lại K-Means và cập nhật `models/kmeans_clustering.joblib`)*
 3. Chạy lại Web App bằng lệnh:
 ```bash
-streamlit run app/app.py
+python -m streamlit run app/app.py
 ```
 
